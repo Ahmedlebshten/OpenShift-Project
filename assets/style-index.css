@@ -1,0 +1,259 @@
+/**
+ * Dashboard/Index Page Styles
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--dark-text);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* Student Info Section */
+.student-info {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.student-info p {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--dark-text);
+}
+
+.student-info strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Table Styles */
+.marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.marks-table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.marks-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.marks-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+.marks-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.marks-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.marks-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Total Marks */
+.total-marks {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    background-color: #f0f8ff;
+    padding: 15px;
+    border-radius: 4px;
+    border-left: 4px solid var(--success-color);
+    margin-top: 20px;
+}
+
+.total-marks strong {
+    color: var(--success-color);
+}
+
+/* Actions Section */
+.actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.actions .btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+.actions form {
+    flex: 1;
+    min-width: 150px;
+}
+
+.actions button {
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .marks-table th,
+    .marks-table td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions .btn,
+    .actions form {
+        min-width: unset;
+    }
+}
+
+
+table th, table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background-color: #4A90E2;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Total marks */
+.total-marks {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #4A90E2;
+}
+
+/* Button to download results */
+a.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #4A90E2;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+a.download-btn:hover {
+    background-color: #357ABD;
+}
+
+/* download result link */
+/* Styling for the download button */
+.download-btn {
+    display: inline-block;
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.download-btn:hover {
+    background-color: #34495e;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn:active {
+    background-color: #1a252f;
+    box-shadow: none;
+}
+
+/* logout */
+form {
+    display: inline; /* Make the logout button inline */
+}
+
+button {
+    background-color: #e74c3c; /* Red color for logout button */
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+

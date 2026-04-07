@@ -1,0 +1,60 @@
+name: CI - Build & Push to Docker Hub
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+env:
+  DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+  DOCKER_REPO: school-management-system
+  DEPLOY_FILE: school/school-deployment.yaml
+  CD_REPO: Ahmedlebshten/School_Management_System_CD
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Generate Image Tag
+        run: echo "IMAGE_TAG=${{ github.run_number }}" >> $GITHUB_ENV
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and Push Docker Image
+        run: |
+          IMAGE_URI=${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPO }}:${{ env.IMAGE_TAG }}
+          docker build -t $IMAGE_URI .
+          docker push $IMAGE_URI
+          echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
+
+      - name: Clone CD Repo
+        run: |
+          git clone https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ env.CD_REPO }} cd-repo
+
+      - name: Update CD Repo (bump image tag)
+        run: |
+          cd cd-repo
+          # تعديل سطر الـ image في ملف الـ deployment ليكون متوافق مع Docker Hub
+          sed -i "s|image: .*|image: ${{ env.IMAGE_URI }}|g" ${{ env.DEPLOY_FILE }}
+
+          git config user.email "github-actions@ci.local"
+          git config user.name "github-actions"
+
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add ${{ env.DEPLOY_FILE }}
+            git commit -m "ci: bump image to ${{ env.IMAGE_TAG }}"
+            git push origin HEAD
+          fi
