@@ -12,7 +12,7 @@ env:
   DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
   DOCKER_REPO: school-management-system
   DEPLOY_FILE: school/school-deployment.yaml
-  CD_REPO: Ahmedlebshten/School_Management_System_CD
+  CD_REPO: Ahmedlebshten/school-system-openshift-gitops
 
 jobs:
   build:
@@ -45,7 +45,6 @@ jobs:
       - name: Update CD Repo (bump image tag)
         run: |
           cd cd-repo
-          # تعديل سطر الـ image في ملف الـ deployment ليكون متوافق مع Docker Hub
           sed -i "s|image: .*|image: ${{ env.IMAGE_URI }}|g" ${{ env.DEPLOY_FILE }}
 
           git config user.email "github-actions@ci.local"
